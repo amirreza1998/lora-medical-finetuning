@@ -7,3 +7,10 @@ datasets>=2.18.0
 trl==0.8.6
 python-dotenv
 pandas
+numpy
+scipy
+evaluate
+rouge_score
+matplotlib
+seaborn
+tqdm
