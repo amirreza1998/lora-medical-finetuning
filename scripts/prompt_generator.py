@@ -48,13 +48,13 @@ class MedicalPromptGenerator:
             "educational",         
             "reassuring"          
         ]
-        self.conversation_styles_persian = [
+        self.conversation_styles_persian = {
             "formal_medical": "رسمی پزشکی",
             "friendly_doctor": "دوستانه",
             "emergency_urgent": "اورژانسی",
             "educational": "آموزشی",
             "reassuring": "دلگرم‌کننده",
-        ]        
+        }
 
 
     def load_diseases_data(self) -> List[Dict]:
@@ -79,7 +79,13 @@ class MedicalPromptGenerator:
             print(f"❌ Error loading file: {e}")
             return []
 
-    def generate_prompt(self, disease_data: Dict = None, persona: str = None, conv_type: str = None) -> str:
+    def generate_prompt(
+        self,
+        disease_data: Dict = None,
+        persona: str = None,
+        conv_type: str = None,
+        conv_style: str = None,
+    ) -> str:
         """
         Generate a medical conversation prompt
         
@@ -87,6 +93,7 @@ class MedicalPromptGenerator:
             disease_data: Specific disease data (if None, random selection)
             persona: Specific user persona (if None, random selection)
             conv_type: Specific conversation type (if None, random selection)
+            conv_style: Specific conversation style (if None, random selection)
             
         Returns:
             Formatted prompt string
@@ -105,7 +112,7 @@ class MedicalPromptGenerator:
             conv_type = random.choice(self.conversation_types)
 
         if conv_style is None:
-            conv_style = random.choice(self.conversation_style)
+            conv_style = random.choice(self.conversation_styles)
 
         # Convert conversation type to Persian
         conv_type_persian = self.conversation_types_persian.get(conv_type, conv_type)
@@ -121,6 +128,7 @@ class MedicalPromptGenerator:
 
 یک مکالمه طبیعی و واقعی بین پزشک و {persona} تولید کن.
 نوع مکالمه: {conv_type_persian}
+لحن مکالمه: {conv_style_persian}
 
 قوانین مهم:
 1. مکالمه باید کاملاً طبیعی باشد

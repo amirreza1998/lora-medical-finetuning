@@ -94,6 +94,19 @@ python scripts/improved_lora_fine_tune.py
 
 The final model weights will be saved into the `./final_medical_lora` directory. You can utilize the built-in inference execution blocks to run test queries against the model.
 
+---
+
+## 🧬 Database v2 & 3-Way Synthetic Data Pipeline (Latest)
+
+To eliminate v1 data duplication (66.1%), train/test leakage (78.8%), and out-of-KB label drift (49.2%), a canonical **Database v2** pipeline has been added (see [`first-imporvement.md`](first-imporvement.md) and [`database/v2/README.md`](database/v2/README.md) for full details):
+
+- **Canonical Knowledge Base (`database/v2/disease_knowledge_base_v2.json`):** 164 standardized diseases with `disease_id`, `specialty`, `age_group`, `sex_specificity`, `aliases_persian`, and unified `medicines`/`treatments`.
+- **Zero-Leakage Stratified Splits (`database/v2/splits/`):** Deduplicated Method 3 (831 unique queries) and Method 2 (875 unique queries) split 70/15/15 (`train` / `val` / `test`) with **0.0% query overlap**.
+- **3-Way Synthetic Data Generation (`scripts/data_generation/`):**
+  1. **API (`generate_via_api.py`):** OpenAI-compatible endpoint (`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`).
+  2. **Colab / Local GPU (`generate_via_local_llm.py`):** Open-weights `Qwen/Qwen2.5-14B-Instruct` in 4-bit NF4.
+  3. **Web UI Prompt-Batching (`generate_prompt_batches.py` + `ingest_webui_batches.py`):** Deficit-targeted batches in `prompts/v2_batches/` with automated KB validation and deduplication.
+
 ## 📝 Authors
 
 **Amirreza Kazemloo** 

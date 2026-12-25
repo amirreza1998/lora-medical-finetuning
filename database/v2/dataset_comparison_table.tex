@@ -1,0 +1,18 @@
+% LaTeX Dataset Comparison Table (v1 vs v2)
+\begin{table}[ht]
+\centering
+\caption{Comparison of Medical Multi-Label Query Dataset (v1 Raw vs. v2 Curated)}
+\label{tab:dataset_v1_vs_v2}
+\begin{tabular}{lcc}
+\hline
+\textbf{Metric} & \textbf{Dataset v1 (Raw)} & \textbf{Dataset v2 (Curated)} \\
+\hline
+Canonical KB Diseases & 120 & 164 \\
+Total Samples & 2454 & 831 \\
+Unique Queries & 831 & 831 \\
+Duplication Rate (\%) & 66.14\% & 0.0\% \\
+Out-of-KB Label Mentions (\%) & 49.17\% & 0.0\% \\
+Train/Test Leakage (Seed 42) & 78.8\% & 0.0\% \\
+\hline
+\end{tabular}
+\end{table}

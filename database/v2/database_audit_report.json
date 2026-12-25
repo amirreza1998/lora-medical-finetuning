@@ -1,0 +1,29 @@
+{
+  "knowledge_base": {
+    "v1_diseases": 120,
+    "v2_diseases": 164
+  },
+  "method3_v1_raw": {
+    "total_rows": 2454,
+    "unique_queries": 831,
+    "duplication_rate_pct": 66.14,
+    "unique_disease_labels": 139,
+    "oov_label_mentions_pct": 49.17,
+    "min_labels_per_query": 3,
+    "max_labels_per_query": 3,
+    "avg_labels_per_query": 3.0,
+    "random_split_leakage_pct": 78.8
+  },
+  "method3_v2_curated": {
+    "total_rows": 831,
+    "unique_queries": 831,
+    "duplication_rate_pct": 0.0,
+    "unique_disease_labels": 124,
+    "oov_label_mentions_pct": 0.0,
+    "min_labels_per_query": 2,
+    "max_labels_per_query": 3,
+    "avg_labels_per_query": 2.99,
+    "random_split_leakage_pct": 0.0,
+    "actual_split_leakage_count": 0
+  }
+}
