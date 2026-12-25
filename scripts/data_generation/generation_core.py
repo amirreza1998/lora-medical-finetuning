@@ -199,16 +199,23 @@ class ClinicalScenarioPlanner:
 
 
 def format_generation_prompt(specs: List[Dict[str, Any]]) -> str:
-    """Build a strict, KB-grounded Persian prompt for generating N unique queries."""
+    """Build a strict, KB-grounded Persian prompt emphasizing clinical symptom-disease correspondence."""
     items_block: List[str] = []
     for idx, spec in enumerate(specs, start=1):
         d_summaries = []
         for d in spec["target_diseases"]:
-            syms = "، ".join(d.get("symptoms", [])[:5])
+            syms = "، ".join(d.get("symptoms", [])[:7])
+            diag = "، ".join(d.get("diagnosis_methods", [])[:3])
             meds = "، ".join(d.get("medicines", [])[:3])
+            cat = d.get("category", "")
+            age_g = d.get("age_group", "all")
+            sex_g = d.get("sex_specificity", "all")
             d_summaries.append(
-                f"  - نام دقیق بیماری: \"{d['name_persian']}\" ({d['name_english']}) | علائم کلیدی: {syms}"
-                + (f" | داروهای مرتبط: {meds}" if meds else "")
+                f"  - نام دقیق بیماری: \"{d['name_persian']}\" ({d['name_english']}) "
+                f"[دسته: {cat} | سن: {age_g} | جنس: {sex_g}]\n"
+                f"    علائم کلیدی: {syms}"
+                + (f"\n    روش‌های تشخیصی/آزمایش: {diag}" if diag else "")
+                + (f"\n    داروهای مرتبط: {meds}" if meds else "")
             )
         items_block.append(
             f"مورد {idx}:\n"
@@ -219,20 +226,22 @@ def format_generation_prompt(specs: List[Dict[str, Any]]) -> str:
         )
 
     prompt = (
-        "شما یک پزشک متخصص و متخصص تولید دیتاست بالینی به زبان فارسی هستید.\n"
-        f"بر اساس {len(specs)} سناریوی زیر، برای هر مورد دقیقاً یک پرسش/شرح حال طبیعی و واقعی از زبان بیمار (یا والدین کودک) تولید کنید.\n\n"
-        "قوانین الزامی کیفیت و پژوهش:\n"
-        "1. متن پرسش باید کاملاً طبیعی و انسانی باشد و از جملات قالبی مثل «در کنارش... به علاوه...» برای چسباندن بیماری‌های بی‌ربط پرهیز کنید.\n"
-        "2. در سناریوهای تشخیص افتراقی، علائم مشترک یا نزدیک به هم را طوری بیان کنید که هر کدام از بیماری‌های فهرست هدف واقعاً جزو احتمالات بالینی مطرح باشند.\n"
-        "3. هرگز نام بیماری‌ها را در متن پرسش بیمار لو ندهید (مگر در سناریوی medication_and_symptom که بیمار نام دارو یا سابقه قبلی خود را بگوید).\n"
-        "4. در فیلد \"diseases\" حتماً و دقیقاً همان رشته \"نام دقیق بیماری\" داده‌شده در هر سناریو را بدون تغییر املایی قرار دهید.\n"
-        "5. از تنوع طول جمله (کوتاه تا متوسط) و فارسی روان (محاوره‌ای یا رسمی متناسب با لحن خواسته‌شده) استفاده کنید.\n"
-        "6. خروجی را صرفاً به صورت یک JSON معتبر با ساختار زیر برگردانید (بدون هیچ متن اضافه‌ای خارج از JSON):\n\n"
+        "شما یک پزشک متخصص و طراح دیتاست‌های بالینی استاندارد به زبان فارسی هستید.\n"
+        f"بر اساس {len(specs)} سناریوی زیر، برای هر مورد دقیقاً یک شرح حال/پرسش طبیعی و دقیق از زبان بیمار (یا والدین کودک) تولید کنید.\n\n"
+        "قوانین بالینی و پژوهشی الزامی:\n"
+        "1. **تطابق دقیق علائم با بیماری (Symptom-Disease Correspondence):** در متن پرسش، برای *تک‌تک* بیماری‌های هدف، علائم افتراقی یا نشانه‌های مشخص آن بیماری (همراه با سرنخ زمانی مثل حاد/مزمن، تشدید شبانه، ارتباط با غذا یا فعالیت) به صورت طبیعی و منسجم گنجانده شود تا هر بیماری واقعاً از نظر پزشکی قابل استنتاج باشد.\n"
+        "2. **پرهیز از چسباندن مصنوعی:** از عبارات کلیشه‌ای مثل «در کنارش... به علاوه...» پرهیز کنید؛ علائم را در قالب یک روایت واحد بالینی (تشخیص افتراقی، هم‌ابتلایی واقعی یا عارضه دارویی) بیان کنید.\n"
+        "3. **حفظ انسجام جمعیتی:** سن، جنس و زمینه بیمار در متن با بیماری‌های هدف همخوان باشد (مثلاً برای بیماری‌های نوزادی از زبان والدین).\n"
+        "4. **عدم افشای نام بیماری (ممنوعیت مطلق):** هرگز نام فارسی یا انگلیسی بیماری‌های هدف را در متن پرسش بیمار ننویسید (حتی به صورت حدس و گمان مثل «نگرانم نکنه فلان بیماری باشه»). در سناریوی medication_and_symptom فقط نام دارو یا علائم جدید را بنویسید، نه نام بیماری را.\n"
+        "5. **پایبندی مطلق به واژگان مرجع:** در فیلد \"diseases\" دقیقاً همان رشته \"نام دقیق بیماری\" داده‌شده را بدون هیچ تغییر املایی قرار دهید.\n"
+        "6. **شواهد بالینی:** در فیلد \"clinical_evidence\" یک نگاشت کوتاه از هر بیماری به علائم ذکرشده در متن ارائه دهید.\n"
+        "7. خروجی را صرفاً به صورت یک JSON معتبر با ساختار زیر برگردانید (بدون هیچ متن اضافه‌ای خارج از JSON):\n\n"
         "{\n"
         '  "Utterance": [\n'
         "    {\n"
-        '      "query": "متن طبیعی پرسش بیمار به فارسی...",\n'
+        '      "query": "متن طبیعی شرح حال بیمار به فارسی...",\n'
         '      "diseases": ["نام دقیق بیماری ۱", "نام دقیق بیماری ۲"],\n'
+        '      "clinical_evidence": {"نام دقیق بیماری ۱": ["علائم ذکرشده در متن"], "نام دقیق بیماری ۲": ["علائم ذکرشده در متن"]},\n'
         '      "scenario_type": "differential_diagnosis"\n'
         "    }\n"
         "  ]\n"
@@ -306,6 +315,20 @@ def validate_and_filter_batch(
             rejected.append({"reason": "sex_conflict", "query": query[:80]})
             continue
 
+        # Reject if any target disease name or short alias leaks verbatim into the query
+        q_norm_cmp = canonical_lookup_key(query)
+        leaked_names = []
+        for d in canon_diseases:
+            candidates = [d, d.split("(")[0].strip()] + by_name[d].get("aliases_persian", [])
+            for cand in candidates:
+                ck = canonical_lookup_key(cand)
+                if len(ck) >= 4 and ck in q_norm_cmp:
+                    leaked_names.append(cand)
+                    break
+        if leaked_names:
+            rejected.append({"reason": f"disease_name_leaked:{leaked_names}", "query": query[:80]})
+            continue
+
         # Deduplication gate
         if is_near_duplicate(query, exact_keys, token_sets):
             rejected.append({"reason": "duplicate_or_near_duplicate", "query": query[:80]})
@@ -315,7 +338,7 @@ def validate_and_filter_batch(
         exact_keys.add(qk)
         token_sets.append(set(qk.split()))
 
-        accepted.append({
+        accepted_row = {
             "query": query,
             "diseases": canon_diseases,
             "disease_ids": [by_name[d]["disease_id"] for d in canon_diseases],
@@ -324,6 +347,18 @@ def validate_and_filter_batch(
             "scenario_type": item.get("scenario_type", "differential_diagnosis"),
             "source": backend_tag,
             "generator_model": model_name,
-        })
+        }
+        ce = item.get("clinical_evidence")
+        if isinstance(ce, dict) and ce:
+            # Ensure every target disease has at least 1 grounded symptom in clinical_evidence
+            missing_ev = [
+                d for d in canon_diseases
+                if not isinstance(ce.get(d), list) or len(ce.get(d)) == 0
+            ]
+            if missing_ev:
+                rejected.append({"reason": f"missing_clinical_evidence:{missing_ev}", "query": query[:80]})
+                continue
+            accepted_row["clinical_evidence"] = ce
+        accepted.append(accepted_row)
 
     return accepted, rejected

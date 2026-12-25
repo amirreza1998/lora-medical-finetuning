@@ -15,14 +15,14 @@
     "random_split_leakage_pct": 78.8
   },
   "method3_v2_curated": {
-    "total_rows": 831,
-    "unique_queries": 831,
+    "total_rows": 1077,
+    "unique_queries": 1077,
     "duplication_rate_pct": 0.0,
-    "unique_disease_labels": 124,
+    "unique_disease_labels": 164,
     "oov_label_mentions_pct": 0.0,
-    "min_labels_per_query": 2,
-    "max_labels_per_query": 3,
-    "avg_labels_per_query": 2.99,
+    "min_labels_per_query": 1,
+    "max_labels_per_query": 4,
+    "avg_labels_per_query": 2.8,
     "random_split_leakage_pct": 0.0,
     "actual_split_leakage_count": 0
   }

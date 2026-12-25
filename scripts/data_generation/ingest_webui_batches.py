@@ -82,6 +82,8 @@ def main() -> None:
     # 2. Merge API and Local LLM generated files if present
     for extra_path in [
         V2_DIR / "generated_api_samples.json",
+        V2_DIR / "generated_api_gemini.json",
+        V2_DIR / "generated_api_openrouter.json",
         V2_DIR / "generated_local_llm_samples.json",
     ]:
         if extra_path.exists():
