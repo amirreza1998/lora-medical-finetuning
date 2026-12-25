@@ -48,3 +48,15 @@ This document details all code quality, methodological, security, and reproducib
 ## 2. Verification
 - Verified Python AST syntax across all **27** cells of `advanced_medical_lora_server_disease_based.ipynb` with zero warnings or syntax errors.
 - Verified `parse_disease_list` on **161 / 161 (100%)** samples in `database/v2/splits/method3_test.json`.
+
+---
+
+## 3. Repository Cleanup: Removed Excessive & Redundant Files (Separate Commit)
+Removed stale runtime artifacts, scratch dumps, and exact duplicate files from git tracking and added output folders to `.gitignore`:
+- `wandb/` (6 local W&B binary run cache files)
+- `medical_lora_output/` (3 empty TensorBoard `.tfevents.` files from `Oct09`)
+- `scripts/refactored_medical_lora.ipynb` (exact duplicate of root `refactored_medical_lora.ipynb`)
+- `scripts/inference/nlu-lora-inference (1) - Copy.ipynb` (redundant `- Copy` notebook duplicate)
+- `logs/output_text2.txt` and `logs/output_text3.txt` (tiny 84–90 byte scratch stdout snippets)
+- Updated `.gitignore` to exclude `wandb/`, `medical_lora_output/`, `results_*/`, and `final_model_*/`.
+

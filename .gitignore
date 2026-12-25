@@ -217,3 +217,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local training / experiment tracking artifacts
+wandb/
+medical_lora_output/
+results_*/
+final_model_*/
+
