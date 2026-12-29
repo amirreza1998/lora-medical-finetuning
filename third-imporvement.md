@@ -42,11 +42,11 @@ This document summarizes every change, bug fix, performance optimization, and ve
 - **Root Causes Diagnosed from Colab Traceback (`14.06 / 14.56 GB` OOM inside `peft/tuners/lora/dora.py:97`):**
   1. Running **Cells 10–11** (*load base model + `SFTTrainer`*) and then **Cell 21** (*Force GPU Execution*) left `trainer.model` alive because Cell 21 only deleted `['model', 'base_model', 'model_peft']` — loading **two full 4-bit copies of Qwen2.5-7B-Instruct** on the T4.
   2. `globals().pop(...)` alone did not free VRAM when `sys.last_traceback` (OOM frame stack) or IPython's `_` / `Out` cache still held strong references to the model/trainer.
-  3. In `peft 0.22.0`, `ENABLE_DORA_CACHING` defaults to `False`, so `get_lora_weight()` allocated a **`1.34 GiB` `torch.eye(18944, 18944)`** matrix on **every generated token** inside `down_proj`, triggering the OOM and massive slowdown.
+  3. In `peft 0.22.0`, `get_lora_weight()` allocated a **`1.34 GiB` `torch.eye(18944, 18944)`** matrix (FSDP workaround) inside `down_proj`, and setting `ENABLE_DORA_CACHING = True` then cached full dense `(out, in)` matrices across all 196 DoRA layers on GPU (pushing VRAM from **`5.94 GB` → `13.15 GB`** on a `14.56 GB` T4 and causing an OOM).
 - **Fixes Applied in [`advanced_medical_lora_server_disease_based.ipynb`](advanced_medical_lora_server_disease_based.ipynb):**
   - **Cell 1:** Added `import gc, sys, torch` (prevents `NameError` on fresh kernels), clears `trainer`/`trained_model`/`model`/`base_model`/`model_peft`/`eval_model`, clears `sys.last_traceback`/`last_value`/`last_type` and IPython `_`/`Out` cache, runs double `gc.collect()` + `torch.cuda.empty_cache()` + `torch.cuda.ipc_collect()`, and warns to restart the runtime if VRAM remains `> 1 GB`.
-  - **Cell 21 (Standalone Eval-Only Loader):** Performs the same thorough cleanup before loading, uses compute-capability dtype (`bf16` on L4/A100, `fp16` on T4), **automatically loads `dataset` via `prepare_training_data_v2` if Cell 10 was skipped**, removes the stale `lora_r32_neftune_on` fallback path, enables `use_cache=True` + `gradient_checkpointing_disable()`, and enables **`peft.tuners.lora.dora.ENABLE_DORA_CACHING = True`**.
-  - **Cells 23 & 27:** Enable `ENABLE_DORA_CACHING = True` safely inside `try ... finally:` during generation (automatically skipped during training). Cell 27 now selects **`eval_batch_size=4`** on T4 (`<20 GB`) and **`8`** on L4/A100 (`>=20 GB`).
+  - **Cell 21 (Standalone Eval-Only Loader):** Performs the same thorough cleanup before loading, uses compute-capability dtype (`bf16` on L4/A100, `fp16` on T4), **automatically loads `dataset` via `prepare_training_data_v2` if Cell 10 was skipped**, removes the stale `lora_r32_neftune_on` fallback path, enables `use_cache=True` + `gradient_checkpointing_disable()`, keeps **`ENABLE_DORA_CACHING = False`**, and monkey-patches `DoraLinearLayer.get_lora_weight` to compute **`lora_B.weight @ lora_A.weight`** directly (eliminating the `1.34 GiB` `torch.eye` and cache explosion).
+  - **Cells 23 & 27:** Apply the same low-VRAM single-GPU DoRA matmul patch with `ENABLE_DORA_CACHING = False`. Cell 27 selects **`eval_batch_size=4`** on T4 (`<20 GB`) and **`8`** on L4/A100 (`>=20 GB`).
 
 ---
 
@@ -95,7 +95,7 @@ This document summarizes every change, bug fix, performance optimization, and ve
 5. **Cell 8** — Define `prepare_training_data_v2`
 6. **Cell 9** — Define `parse_disease_list` & `SPECIALTY_EN_MAP`
 7. **STOP & SKIP Cells 10, 11, 12, 13, 14!** *(Do NOT run them — Cell 21 loads both the dataset and the checkpoint!)*
-8. **Cell 21** — Clean GPU + auto-load dataset + load base model + adapter + enable `ENABLE_DORA_CACHING=True`
+8. **Cell 21** — Clean GPU + auto-load dataset + load base model + adapter + apply low-VRAM fast DoRA matmul patch
 9. **Cell 23** — Quick single-sample sanity check (`test_single_generation`)
 10. **Cell 27** — Full deterministic batched evaluation (`n=161`) + `fig_eval_*` + `master_ablation_table.tex` + `paper_artifacts_bundle.zip`
 11. **Cell 28** — Final backup to Google Drive
