@@ -223,5 +223,5 @@ wandb/
 medical_lora_output/
 results_*/
 final_model_*/
-paper_artifacts_bundle.zip
+paper_artifacts_bundle*.zip
 
