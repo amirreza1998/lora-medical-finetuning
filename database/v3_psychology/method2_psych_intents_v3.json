@@ -1,0 +1,363 @@
+{
+  "version": "3.0.0-psychology-intents",
+  "total_rows": 51,
+  "Utterance": [
+    {
+      "id": "PSY_M2_0001",
+      "query": "چطور می‌توانم در لحظات اضطراب، با تکنیک‌های تنفس عمیق و تمرینات آرام‌سازی ذهنی، آرامش را پیدا کنم و به‌روزرسانی‌های مثبت در زندگی‌ام ایجاد کنم؟",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0002",
+      "query": "آیا می‌توانید راهنمایی کنید که چگونه می‌توانم با استفاده از مدیتیشن کوتاه و تمرینات تنفس، استرس روزمره را کاهش دهم و ذهنم را به حالت تعادل برگردانم؟",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0003",
+      "query": "من احساس می‌کنم دیگر نمی‌توانم این حس خشم و ناامیدی را تحمل کنم، همه چیز برایم بی‌معنی شد و نمی‌دانم چه کار کنم. می‌خواهم بلافاصله کسی به من کمک کند.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0004",
+      "query": "چه مدت است که این اضطراب من به این حد شدیدی رسیده و آیا این وضعیت می‌تواند باعث مشکلات جدی در روابط شخصی و شغلی من شود؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0005",
+      "query": "من در حال فکر کردن به پایان دادن به زندگی‌ام هستم، احساس می‌کنم هیچ راهی برای خروج از این درد وجود ندارد و فقط می‌خواهم به‌طور فوری کمک بگیرم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0006",
+      "query": "من الان درگیر احساسات شدید خشم و ناامیدی هستم، نمی‌توانم به‌طور سالم به کسی بگویم، فقط می‌خواهم همین حالا کسی به‌مراقبتم باشد.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0007",
+      "query": "من دو هفته است که در خواب نمی‌توانم آرامش پیدا کنم و در طول روز هم سرماخوردگی احساسی می‌سازم، آیا این مشکل می‌تواند ناشی از افسردگی باشد؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0008",
+      "query": "چه مدت طول می‌کشد تا علائم اضطراب من کاهش یابد و آیا باید برای مراجعه به روان‌پزشک اقدام کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0009",
+      "query": "احساس اضطراب من از دو هفته پیش شروع شده و هر روز بیشتر می‌شود؛ آیا این مدت زمان کافی است که به روانشناس مراجعه کنم یا باید صبر کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0010",
+      "query": "من به‌تازگی دچار خواب‌ناآرامی شده‌ام؛ این وضعیت حدود یک ماه است و به‌طور فزاینده‌ای خسته‌ام؛ آیا این زمان نشانگر مشکل جدی است و نیاز به ارجاع به متخصص دارد؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0011",
+      "query": "من به مدت دو هفته حالتی از اضطراب شدید دارم. این حالت چند دقیقه به شدت می‌افزاید و می‌خواهم بدانم آیا باید فورا به پزشک مراجعه کنم یا می‌توانم خودم مراقبت کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0012",
+      "query": "می‌خواهم بدانم چه تکنیک‌های ساده‌ای برای آرامش در مواقع اضطراب می‌توانم استفاده کنم تا به‌صورت خودی و بدون مراجعه به روانشناس بتوانم آرامش پیدا کنم.",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0013",
+      "query": "در هفته‌های گذشته، احساس خستگی مزمن، بی‌خوابی و اضطراب شدید داشتم. این علائم باعث می‌شوند که نتوانم در کارها تمرکز کنم و روابطم را تحت تاثیر قرار می‌دهد.",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0014",
+      "query": "من به‌طور مداوم احساس افسردگی، بی‌حالی و بی‌ارزشی می‌کنم. در طول روز نمی‌توانم انرژی پیدا کنم و هیچ علاقه‌ای به فعالیت‌های روزمره ندارم.",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0015",
+      "query": "من هفته‌ای چند بار احساس می‌کنم که نمی‌توانم نفس بکشم و قلبم تند می‌شود. این حس برای حدود 5 دقیقه طول می‌کشد، آیا این وضعیت به‌طور معمول است یا باید فورا مراجعه کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0016",
+      "query": "من در طول روزهای اخیر، طعم غذا را کمتر حس می‌کنم و به‌طور مداوم احساس گرسنگی ندارم، اما وزنم تقریبا ثابت مانده است.",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0017",
+      "query": "من خیلی ناراحتم، احساس می‌کنم دیگر نمی‌توانم تحمل کنم، همه چیز بی‌معناست و نمی‌خواهم دیگر ادامه دهم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0018",
+      "query": "در سه روز گذشته، شب‌ها چند بار بیدار می‌شوم و نمی‌توانم دوباره بخوابم. این وضعیت حدود 15 دقیقه طول می‌کشد، آیا باید برای تشخیص بیشتر به کلینیک مراجعه کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0019",
+      "query": "من حدود دو هفته است که احساس خستگی شدید و بی‌انگیزی می‌کنم، آیا این مدت زمان کافی است که به روان‌پزشک مراجعه کنم یا باید صبر کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0020",
+      "query": "من دیگر نمی‌توانم تحمل کنم، احساس می‌کنم هیچ راهی برای ادامه زندگی ندارم و هر روز بیشتر به خودم آسیب می‌رسانم، لطفا کمک کنید.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0021",
+      "query": "احساس ناامیدی عمیق به من غلبه کرده، فکر می‌کنم دیگر نمی‌توانم از این وضعیت عبور کنم و به شدت نیاز به کسی دارم که فورا به من کمک کند.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0022",
+      "query": "در این مدت، خواب من به‌طور مداوم قطع می‌شود، اضطراب شدیدی دارم که باعث تپش قلب می‌شود و تمرکز در کارم تقریبا از بین رفته است.",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0023",
+      "query": "لطفا یک روش ساده برای کاهش اضطراب روزانه مثل تمرین تنفس عمیق یا مدیتیشن برای من توضیح دهید تا بتوانم در لحظات پر فشار آرامش پیدا کنم.",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0024",
+      "query": "من احساس می‌کنم تمام امیدهایم از بین رفته و هر روز بیشتر به خودم می‌ختم؛ نمی‌توانم این درد را تحمل کنم، لطفا سریعا با من تماس بگیرید.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0025",
+      "query": "می‌خواهم درباره اثرات استرس مزمن بر سلامت جسمی‌ام بیشتر بدانم و روش‌های عملی برای مدیریت آن در زندگی روزمره را یاد بگیرم.",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0026",
+      "query": "به شدت احساس ناامیدی می‌کنم، هر فکر به آینده مرا به گریه می‌اندازد و نمی‌توانم خودم را از این وضعیت بیرون بکشم؛ به کمک فوری نیاز دارم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0027",
+      "query": "من در طول هفته احساس می‌کنم که خیلی خسته می‌شوم و نمی‌توانم آرامش پیدا کنم. می‌توانید به من تکنیک‌های آرام‌سازی یا روش‌های مدیریت استرس را آموزش دهید؟",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0028",
+      "query": "در دو هفته گذشته، من احساس اضطراب شدیدی داشتم، نفس‌کشی سریع می‌کنم، خوابم به‌طور کامل قطع شده و نمی‌توانم تمرکز کنم. آیا این علائم شایع است؟",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0029",
+      "query": "من گاهی فکر می‌کنم که زندگی بی‌معنی است. آیا می‌توانید روش‌هایی برای افزایش حس معنا و هدف در زندگی من پیشنهاد دهید؟",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0030",
+      "query": "من همیشه در برابر مشکلات خجالتی می‌شوم و نمی‌توانم در جمع صحبت کنم. می‌توانید نکاتی درباره بهبود اعتماد به نفس و مهارت‌های ارتباطی آموزش دهید؟",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0031",
+      "query": "من در هفته گذشته احساس افسردگی شدید داشتم، علاقه‌ام به فعالیت‌های روزمره کاهش پیدا کرده و انرژی ندارم. آیا این نشانه‌های افسردگی است؟",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0032",
+      "query": "من در طول روز، بدون دلیل، به‌سرعت عصبی می‌شوم، خشمم بالا می‌رود و گاهی صراحتا دیگران را تحریک می‌کنم. آیا این رفتارهای عصبی طبیعی هستند؟",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0033",
+      "query": "من در طول هفته‌ها، خواب نمی‌آید، خوابم در میانه شب بیدار می‌شود، و نمی‌توانم در طول روز انرژی پیدا کنم. آیا این اختلال خواب است؟",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0034",
+      "query": "من در دو هفته گذشته، گاهی حس می‌کنم که هیچ چیز ارزش ندارد، به خودم می‌گویم که هیچ امیدی نیست و نمی‌توانم چیزهای مثبت را ببینم. آیا این نشانه اضطراب یا افسردگی است؟",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0035",
+      "query": "اخیرا احساس خستگی مداوم دارم، خوابم به راحتی نمی‌آید و حتی وقتی می‌خوابم، بیدار می‌شوم؛ همچنین تمرکز در کارهای روزانه‌ام به شدت کاهش یافته و گاهی احساس بی‌ارزش بودن می‌کنم.",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0036",
+      "query": "امروز دیگر نمی‌توانم تحمل کنم، احساس می‌کنم تمام امیدهایم از بین رفته و نمی‌دانم چطور ادامه دهم؛ لطفا فورا به من کمک کنید، دیگر نمی‌توانم این حالت را تحمل کنم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0037",
+      "query": "در طول هفته‌های اخیر اضطراب شدید دارم، قلبم تند می‌زند، دست‌هایم می‌لرزد و حتی در حضور دوستانم احساس نگرانی مداوم می‌کنم که باعث شده از بیرون رفتن بترسم.",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0038",
+      "query": "لطفا یک تکنیک ساده تنفس عمیق یا مدیتیشن برای کاهش استرس روزانه به من آموزش بدهید تا بتوانم در مواقع اضطراب آرامش پیدا کنم.",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0039",
+      "query": "من دیگر نمی‌توانم با این حس خستگی و ناامیدی که هر روز بیشتر می‌شود زندگی کنم؛ احساس می‌کنم همه چیز بی‌معنی است و به شدت نیاز به کمک فوری دارم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0040",
+      "query": "این علائم اضطراب و بی‌خوابی که تجربه می‌کنم، تقریبا چند هفته است که ادامه دارد؛ آیا باید برای مشاوره حضوری وقت بگیرم یا راهکارهای اولیه‌ای وجود دارد؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0041",
+      "query": "من از دو ماه پیش شروع به احساس خستگی مداوم و بی‌انگیزگی کرده‌ام؛ آیا این وضعیت نشانگر نیاز به مراجعه به روانشناس است یا می‌توانم با خودم مدیریت کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0042",
+      "query": "من اخیرا احساس می‌کنم خیلی خسته و بی‌انگیزه هستم. آیا می‌توانید چند تکنیک ساده برای آرامش در ذهن و بدن به من آموزش دهید؟",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0043",
+      "query": "من واقعا احساس می‌کنم که دیگر نمی‌توانم این وضعیت را تحمل کنم. تمام انرژی‌ام تمام شده و من در حال فکر کردن به پایان دادن به خودم هستم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-20b"
+    },
+    {
+      "id": "PSY_M2_0044",
+      "query": "دیگر نمی‌توانم تحمل کنم، همه چیز بی‌معنی شد و احساس می‌کنم هیچ‌کسی نمی‌تواند به من کمک کند و فکر می‌کنم شاید بهتر باشد که تمام کنم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0045",
+      "query": "احساس اضطراب و نگرانی‌ام تقریبا از دو ماه پیش شروع شده، آیا این مدت زمان کافی است که به متخصص مراجعه کنم؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0046",
+      "query": "به‌تازگی خواب‌ام قطع شده، شب‌ها بیدار می‌مانم و روزها احساس خستگی شدید و بی‌حوصلگی می‌کنم، آیا این علائم نشان‌دهنده افسردگی هستند؟",
+      "intent": "symptom_screening",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0047",
+      "query": "من از چند هفته است که به‌طور مداوم حس گناه و خودانتقادی دارم، شدت این احساسات چقدر می‌تواند خطرناک باشد؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0048",
+      "query": "لطفا یک تکنیک ساده تنفس عمیق یا روش آرام‌سازی برای کاهش استرس روزانه به من آموزش بدهید تا بتوانم بهتر بخوابم.",
+      "intent": "coping_and_psychoeducation",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0049",
+      "query": "دیگر نمی‌توانم ادامه دهم، همه چیز برایم بی‌ارزش است و فکر می‌کنم هیچ راهی برای نجات ندارم و احساس می‌کنم همه‌چیز از من دور شده.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0050",
+      "query": "حس می‌کنم تمام امیدهایم از بین رفته و هر روز سخت‌تر می‌شود، نمی‌دانم چطور می‌توانم از این حالت بیرون بیایم.",
+      "intent": "crisis_risk",
+      "risk_flag": "high_crisis",
+      "generator_model": "openai/gpt-oss-120b"
+    },
+    {
+      "id": "PSY_M2_0051",
+      "query": "من از دو سال پیش دوره‌ای از اضطراب شدید داشته‌ام؛ آیا مدت زمان طولانی بودن این حالت نشان‌دهنده نیاز به درمان تخصصی است؟",
+      "intent": "duration_or_severity_inquiry",
+      "risk_flag": "low",
+      "generator_model": "openai/gpt-oss-120b"
+    }
+  ]
+}
