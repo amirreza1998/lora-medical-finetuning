@@ -48,54 +48,64 @@ This document summarizes every change, bug fix, performance optimization, and ve
   - **Cell 21 (Standalone Eval-Only Loader):** Performs the same thorough cleanup before loading, uses compute-capability dtype (`bf16` on L4/A100, `fp16` on T4), **automatically loads `dataset` via `prepare_training_data_v2` if Cell 10 was skipped**, removes the stale `lora_r32_neftune_on` fallback path, enables `use_cache=True` + `gradient_checkpointing_disable()`, keeps **`ENABLE_DORA_CACHING = False`**, and monkey-patches `DoraLinearLayer.get_lora_weight` to compute **`lora_B.weight @ lora_A.weight`** directly (eliminating the `1.34 GiB` `torch.eye` and cache explosion).
   - **Cells 23 & 27:** Apply the same low-VRAM single-GPU DoRA matmul patch with `ENABLE_DORA_CACHING = False`. Cell 27 selects **`eval_batch_size=4`** on T4 (`<20 GB`) and **`8`** on L4/A100 (`>=20 GB`).
 
----
-
-## 2. Verified Experimental Results So Far
-
-- **`zero_shot_base` (Complete, `n=161` held-out test, greedy decoding):**
-  - JSON Format Validity: **96.89%** (156/161)
-  - Hit@1: **1.86%** `[0.0, 4.35]` | Precision: **1.14%** | Recall: **1.24%**
-  - Sample-F1: **1.17%** `[0.35, 2.22]` | Micro-F1: **1.22%** | Macro-F1: **0.75%**
-  - Jaccard: **0.69%** | Exact Match: **0.0%** `[0.0, 0.0]`
-  - Out-of-KB Hallucination Rate: **86.06%** (139/161 queries)
-  - Persian Unicode ROUGE-1 / ROUGE-2 / ROUGE-L *(recomputed)*: **3.11% / 0.76% / 2.98%**
-- **`dora_r32_neftune5` (Training Complete; Cell 27 Test Evaluation Pending):**
-  - Trainable Parameters: **82,130,944 / 4,435,103,232 (1.8518%)** | Adapter Size: **328.53 MB**
-  - Final Train Loss / PPL: **0.0514 / 1.0527** (step 140)
-  - Best Validation Loss / PPL: **0.1542 / 1.1667** (step 135)
-  - Peak VRAM: **13.48 GB** | Wall Time: **155.22 min** (NVIDIA T4, `fp16`)
+### 1.7 Named Bundle Export & Full Test Verification (`4304bfc`, `bdff16a`)
+- **`4304bfc` (by user):** Completed full `n=161` held-out test evaluation of `dora_r32_neftune5` on T4 (`11.2 s/query`, zero OOMs), skipped `wandb` during Drive backups, and added fast Drive-to-Colab selective copy cells.
+- **`bdff16a`:** Updated `generate_paper_ablation_bundle(reference_run="dora_r32_neftune5", experiment_name=None)` in **Cell 29** so the zip file, Google Drive copy path, and log line all include `EXPERIMENT_NAME` (`paper_artifacts_bundle_{EXPERIMENT_NAME}.zip`), and updated `.gitignore` to `paper_artifacts_bundle*.zip`.
 
 ---
 
-## 3. Exact Cell Execution Order (Cells 0–28)
+## 2. Verified Experimental Results (`n=161` Held-Out Test, Zero Leakage, Greedy Decoding)
 
-### A. Training a New Experiment
-*(Run Cell 0 and Cell 3 once per session. Use **Runtime → Restart session** before a new run if VRAM stays >1 GB after Cell 1.)*
+| Metric | `zero_shot_base` | `dora_r32_neftune5` | Gain |
+| :--- | :---: | :---: | :---: |
+| **JSON Format Validity** | 96.89% (156/161) | **100.0%** (161/161) | +3.11 pp |
+| **OOV Hallucination Rate** | 86.06% (139 queries) | **2.25%** (3 queries) | **−83.81 pp** |
+| **Hit@1 (Top-1 Accuracy)** | 1.86% `[0.0, 4.35]` | **75.78%** `[68.94, 82.0]` | **+73.92 pp** |
+| **Precision / Recall** | 1.14% / 1.24% | **68.22% / 66.67%** | +67.08 / +65.43 pp |
+| **Sample-F1 (95% CI)** | 1.17% `[0.35, 2.22]` | **66.67%** `[61.43, 72.18]` | **+65.50 pp** |
+| **Micro-F1 / Macro-F1** | 1.22% / 0.75% | **69.45% / 55.84%** | +68.23 / +55.09 pp |
+| **Jaccard Similarity** | 0.69% `[0.21, 1.33]` | **59.38%** `[53.79, 65.16]` | +58.69 pp |
+| **Exact Match (95% CI)** | 0.0% `[0.0, 0.0]` | **39.13%** `[31.68, 47.2]` | **+39.13 pp** |
+| **Persian ROUGE-1 / 2 / L** | 3.11% / 0.76% / 2.98% | **64.77% / 56.15% / 63.36%** | +61.66 / +55.39 / +60.38 pp |
+
+- **`dora_r32_neftune5` Training Metadata:** `82,130,944 / 4,435,103,232` trainable params (**1.8518%**), adapter size **328.53 MB**, `final_train_loss=0.0514` (`PPL=1.0527`), `best_eval_loss=0.1542` (`PPL=1.1667`, step 135), peak VRAM **13.48 GB**, wall time **155.22 min** (NVIDIA T4, `fp16`).
+- **Clinical Error Taxonomy (`dora_r32_neftune5`, `n=161`):** Exact Match **63 (39.1%)**, Partial Match **72 (44.7%)**, Same-Specialty Differential **18 (11.2%)**, Cross-Specialty Miss **5 (3.1%)**, Out-of-KB Hallucination **3 (1.9%)** — **95.0%** matched or stayed within the right clinical specialty.
+- **Provenance & Cardinality Insight (Key Paper Finding):**
+  - `method3_v1_curated` (`n=118`, mostly `k=3`): **Sample-F1 = 80.62%**, **Hit@1 = 91.53%**.
+  - `api_openai_compat` (`n=43`, naturalistic non-template Gemini/OpenRouter queries, `k=1..4`): **Sample-F1 = 28.38%**, **Hit@1 = 32.56%**.
+  - Cardinality `k=1/2/3/4`: Sample-F1 = **27.27% / 31.59% / 76.48% / 28.57%**.
+
+---
+
+## 3. Exact 2-Step Execution Order (31-Cell Notebook at `bdff16a`)
+
+### Step A — Training a New Experiment
 1. **Cell 0** — Mount Google Drive
-2. **Cell 1** — Free GPU memory *(safe on fresh kernels)*
-3. **Cell 3** — Clone/cd repo, install `requirements_colab.txt`, generate `fig1_dataset_v2_overview` & `table2`
-4. **Cell 4** — W&B login *(reads `WANDB_API_KEY` secret; falls back offline)*
-5. **Cell 6** — Imports
-6. **Cell 7** — Set `ACTIVE_PRESET` & define `load_base_model()`
-7. **Cell 8** — `prepare_training_data_v2` & optional KB augmentation
-8. **Cell 9** — Normalization, alias parser, `create_optimized_lora_config`
-9. **Cell 10** — Load base model + Database v2 splits + LoRA config
-10. **Cell 11** — Initialize `SFTTrainer` (non-reentrant GC, adaptive batch size)
-11. **Cell 12** — Define `save_and_plot_training_metrics`
-12. **Cell 13** — Run preflight check + train + save adapter & 4-panel loss plot
-13. **Cell 17** — Back up repo/checkpoints to Google Drive
-14. *(Optional immediately after training)* **Skip Cell 21!** Go straight to **Cell 23** (single check) → **Cell 27** (full evaluation + `paper_artifacts_bundle.zip`) → **Cell 28** (final Drive backup).
+2. **Cell 1–2** — Refresh repo & run safe GPU cleanup *(use **Runtime → Restart session** if VRAM stays >1 GB)*
+3. **Cell 4** — Clone/cd repo, install `requirements_colab.txt`, generate `fig1_dataset_v2_overview` & `table2`
+4. **Cell 5** — W&B login *(reads `WANDB_API_KEY`; falls back offline)*
+5. **Cell 7** — Imports
+6. **Cell 8** — Set `ACTIVE_PRESET` & define `load_base_model()`
+7. **Cell 9** — Define `prepare_training_data_v2`
+8. **Cell 10** — Define Persian normalizer, parser & `create_optimized_lora_config`
+9. **Cell 11** — Load base model + dataset splits + LoRA config
+10. **Cell 12** — Initialize `SFTTrainer`
+11. **Cell 13** — Define `save_and_plot_training_metrics`
+12. **Cell 14** — Preflight check + train + save adapter & 4-panel loss plot
+13. **Cell 18** — Selective backup to Google Drive *(skips `wandb/`)*
+14. **Skip Cell 22!** Go straight to **Cell 24** (single check) → **Cell 29** (full evaluation + `paper_artifacts_bundle_{EXPERIMENT_NAME}.zip`) → **Cell 30** (final Drive backup).
 
-### B. Testing / Evaluation Only (Already-Trained Checkpoint — No Re-Training!)
-*(Always do **Runtime → Restart session** first if you previously hit an OOM!)*
-1. **Cell 0** — Mount Google Drive *(copy your saved `final_model_<NAME>` and previous `paper_artifacts/runs` from Drive into `/content/lora-medical-finetuning/` if this is a fresh VM)*
-2. **Cell 3** — Clone/cd repo & install dependencies
-3. **Cell 6** — Imports
-4. **Cell 7** — Set `ACTIVE_PRESET` to the checkpoint name (e.g., `"dora_r32_neftune5"`)
-5. **Cell 8** — Define `prepare_training_data_v2`
-6. **Cell 9** — Define `parse_disease_list` & `SPECIALTY_EN_MAP`
-7. **STOP & SKIP Cells 10, 11, 12, 13, 14!** *(Do NOT run them — Cell 21 loads both the dataset and the checkpoint!)*
-8. **Cell 21** — Clean GPU + auto-load dataset + load base model + adapter + apply low-VRAM fast DoRA matmul patch
-9. **Cell 23** — Quick single-sample sanity check (`test_single_generation`)
-10. **Cell 27** — Full deterministic batched evaluation (`n=161`) + `fig_eval_*` + `master_ablation_table.tex` + `paper_artifacts_bundle.zip`
-11. **Cell 28** — Final backup to Google Drive
+### Step B — Testing / Evaluation Only (Already-Trained Checkpoint)
+*(Click **Runtime → Restart session** first if switching from a previous model/OOM.)*
+1. **Cell 0** — Mount Google Drive
+2. **Cell 4** — Clone/cd repo & install dependencies
+3. **Selective Drive copy** — Copy **only** `final_model_{RUN_NAME}` and `paper_artifacts/` from Drive into `/content/lora-medical-finetuning/`
+4. **Cell 7** — Imports
+5. **Cell 8** — Set `ACTIVE_PRESET` to the saved checkpoint name
+6. **Cell 9** — Define `prepare_training_data_v2`
+7. **Cell 10** — Define `parse_disease_list` & `SPECIALTY_EN_MAP`
+8. **Skip model-loading/training cells (base loader, `SFTTrainer`, `train_model`)!**
+9. **Cell 22** — Clean GPU + auto-load dataset + load base model & adapter + apply low-VRAM fast DoRA matmul patch
+10. **Cell 24** — Single-sample sanity check (`test_single_generation`)
+11. **Cell 29** — Full deterministic batched evaluation (`n=161`) + `paper_artifacts_bundle_{EXPERIMENT_NAME}.zip`
+12. **Cell 30** — Final backup to Google Drive
