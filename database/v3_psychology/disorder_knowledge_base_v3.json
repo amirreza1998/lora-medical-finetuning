@@ -1,0 +1,1118 @@
+{
+  "version": "3.0.0-psychology-dsm5",
+  "domain": "psychology_dsm5",
+  "total_disorders": 32,
+  "categories": [
+    "Acute Safety Crisis",
+    "Anxiety Disorders",
+    "Bipolar and Related Disorders",
+    "Depressive Disorders",
+    "Feeding and Eating Disorders",
+    "Neurodevelopmental Disorders",
+    "Obsessive-Compulsive and Related Disorders",
+    "Personality Disorders",
+    "Schizophrenia Spectrum and Other Psychotic Disorders",
+    "Sleep-Wake Disorders",
+    "Somatic Symptom and Related Disorders",
+    "Sub-Clinical / Non-Disorder Control",
+    "Substance-Related and Addictive Disorders",
+    "Trauma- and Stressor-Related Disorders"
+  ],
+  "crisis_disorders": [
+    "اختلال دوقطبی نوع 1",
+    "اسکیزوفرنی",
+    "اختلال اسکیزوافکتیو",
+    "بی‌اشتهایی عصبی",
+    "اختلال شخصیت مرزی",
+    "اختلال مصرف مواد",
+    "بحران حاد خودکشی / آسیب به خود"
+  ],
+  "subclinical_controls": [
+    "استرس موقعیتی طبیعی",
+    "سوگ طبیعی",
+    "اضطراب امتحان خفیف"
+  ],
+  "disorders": [
+    {
+      "disorder_id": "PSY_001",
+      "canonical_name": "اختلال افسردگی اساسی",
+      "english_name": "Major Depressive Disorder",
+      "dsm5_code": "F32 / F33",
+      "category": "Depressive Disorders",
+      "core_symptoms": [
+        "خلق افسرده",
+        "بی‌لذتی (آنهدونیا)",
+        "تغییر خواب (بی‌خوابی یا پرخوابی)",
+        "خستگی مفرط",
+        "تغییر اشتها یا وزن",
+        "کاهش تمرکز",
+        "احساس بی‌ارزشی یا گناه"
+      ],
+      "duration_criteria": "حداقل 2 هفته مداوم در بیشتر روز و تقریبا هر روز",
+      "severity_indicators": [
+        "افت عملکرد شغلی یا تحصیلی",
+        "افکار مرگ یا خودکشی",
+        "کندی یا آشفتگی روانی-حرکتی"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب فراگیر",
+        "اختلال پانیک",
+        "اختلال استرس پس از سانحه",
+        "اختلال بی‌خوابی"
+      ],
+      "differential_exclusions": [
+        "اختلال دوقطبی نوع 1",
+        "اختلال دوقطبی نوع 2",
+        "سوگ طبیعی",
+        "اختلال افسردگی مداوم (دیستایمیا)",
+        "کم‌کاری تیروئید"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "افسردگی اساسی",
+        "افسردگی ماژور",
+        "افسردگی شدید"
+      ]
+    },
+    {
+      "disorder_id": "PSY_002",
+      "canonical_name": "اختلال افسردگی مداوم (دیستایمیا)",
+      "english_name": "Persistent Depressive Disorder (Dysthymia)",
+      "dsm5_code": "F34.1",
+      "category": "Depressive Disorders",
+      "core_symptoms": [
+        "خلق افسرده مزمن",
+        "کمبود انرژی خفیف تا متوسط",
+        "عزت‌نفس پایین",
+        "دشواری در تصمیم‌گیری و تمرکز",
+        "ناامیدی مزمن",
+        "تغییر جزئی خواب یا اشتها"
+      ],
+      "duration_criteria": "حداقل 2 سال مداوم در بزرگسالان (1 سال در کودکان/نوجوانان) بدون وقفه بیش از 2 ماه",
+      "severity_indicators": [
+        "کاهش مزمن کیفیت زندگی",
+        "افت بهره‌وری طولانی‌مدت"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب فراگیر",
+        "اختلال شخصیت دوری‌گزین"
+      ],
+      "differential_exclusions": [
+        "اختلال افسردگی اساسی",
+        "استرس موقعیتی طبیعی",
+        "اختلال انطباقی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "دیستایمیا",
+        "افسردگی مزمن",
+        "افسردگی مداوم"
+      ]
+    },
+    {
+      "disorder_id": "PSY_003",
+      "canonical_name": "اختلال دوقطبی نوع 1",
+      "english_name": "Bipolar I Disorder",
+      "dsm5_code": "F31.1-F31.6",
+      "category": "Bipolar and Related Disorders",
+      "core_symptoms": [
+        "دوره شیدایی (مانیا)",
+        "کاهش شدید نیاز به خواب",
+        "پرش افکار و پرحرفی",
+        "خودبزرگ‌بینی",
+        "افزایش شدید انرژی و فعالیت",
+        "رفتارهای پرخطر (ولخرجی یا بی‌احتیاطی)"
+      ],
+      "duration_criteria": "حداقل 1 هفته دوره شیدایی مداوم (یا هر مدتی در صورت نیاز به بستری)",
+      "severity_indicators": [
+        "ویژگی‌های روان‌پریشی",
+        "آسیب شدید مالی/اجتماعی",
+        "نیاز به بستری اورژانسی"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب فراگیر",
+        "اختلال مصرف الکل",
+        "اختلال کمبود توجه-بیش‌فعالی"
+      ],
+      "differential_exclusions": [
+        "اختلال دوقطبی نوع 2",
+        "اختلال اسکیزوافکتیو",
+        "اختلال شخصیت مرزی",
+        "مصرف محرک‌ها"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "دوقطبی نوع 1",
+        "اختلال دوقطبی 1",
+        "مانیا"
+      ]
+    },
+    {
+      "disorder_id": "PSY_004",
+      "canonical_name": "اختلال دوقطبی نوع 2",
+      "english_name": "Bipolar II Disorder",
+      "dsm5_code": "F31.81",
+      "category": "Bipolar and Related Disorders",
+      "core_symptoms": [
+        "دوره‌های افسردگی اساسی عودکننده",
+        "دوره‌های نیمه‌شیدایی (هیپومانیا)",
+        "نوسان خلق دوره‌ای",
+        "کاهش نسبی نیاز به خواب در فاز بالا",
+        "پرحرفی و افزایش خلاقیت یا بی‌قراری موقت"
+      ],
+      "duration_criteria": "حداقل 1 دوره هیپومانیا (≥ 4 روز) و حداقل 1 دوره افسردگی اساسی (≥ 2 هفته)",
+      "severity_indicators": [
+        "افسردگی‌های طولانی و شدید",
+        "خطر خودکشی در فاز افسردگی"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب اجتماعی",
+        "اختلال پرخوری عصبی",
+        "اختلال اضطراب فراگیر"
+      ],
+      "differential_exclusions": [
+        "اختلال دوقطبی نوع 1",
+        "اختلال افسردگی اساسی",
+        "اختلال شخصیت مرزی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "دوقطبی نوع 2",
+        "اختلال دوقطبی 2",
+        "هیپومانیا"
+      ]
+    },
+    {
+      "disorder_id": "PSY_005",
+      "canonical_name": "اختلال اضطراب فراگیر",
+      "english_name": "Generalized Anxiety Disorder",
+      "dsm5_code": "F41.1",
+      "category": "Anxiety Disorders",
+      "core_symptoms": [
+        "نگرانی مفرط و غیرقابل کنترل درباره موضوعات روزمره",
+        "بی‌قراری و تنش",
+        "زود خسته شدن",
+        "اختلال تمرکز یا خالی شدن ذهن",
+        "تحریک‌پذیری",
+        "تنش عضلانی",
+        "اختلال خواب"
+      ],
+      "duration_criteria": "حداقل 6 ماه، در بیشتر روزها",
+      "severity_indicators": [
+        "ناتوانی در انجام وظایف روزانه",
+        "علائم جسمی مزمن ناشی از استرس"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال پانیک",
+        "اختلال اضطراب اجتماعی",
+        "اختلال بی‌خوابی"
+      ],
+      "differential_exclusions": [
+        "استرس موقعیتی طبیعی",
+        "اختلال اضطراب بیماری",
+        "اختلال وسواس فکری-عملی",
+        "پرکاری تیروئید"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "اضطراب فراگیر",
+        "اختلال اضطراب عمومی",
+        "اضطراب عمومی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_006",
+      "canonical_name": "اختلال پانیک",
+      "english_name": "Panic Disorder",
+      "dsm5_code": "F41.0",
+      "category": "Anxiety Disorders",
+      "core_symptoms": [
+        "حملات پانیک ناگهانی و مکرر",
+        "تپش قلب شدید",
+        "احساس خفگی یا تنگی نفس",
+        "درد یا فشار قفسه سینه",
+        "تعریق و لرزش",
+        "ترس شدید از مرگ یا دیوانه شدن",
+        "نگرانی مداوم از تکرار حمله"
+      ],
+      "duration_criteria": "حداقل 1 ماه نگرانی مداوم یا تغییر رفتار بعد از حداقل یک حمله ناگهانی",
+      "severity_indicators": [
+        "مراجعات مکرر به اورژانس",
+        "اجتناب شدید از تنها بیرون رفتن"
+      ],
+      "common_comorbidities": [
+        "آگورافوبیا",
+        "اختلال اضطراب فراگیر",
+        "اختلال افسردگی اساسی"
+      ],
+      "differential_exclusions": [
+        "آگورافوبیا",
+        "اضطراب امتحان خفیف",
+        "آریتمی قلبی یا پرکاری تیروئید"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "پانیک",
+        "حمله پانیک",
+        "اختلال وحشت‌زدگی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_007",
+      "canonical_name": "اختلال اضطراب اجتماعی",
+      "english_name": "Social Anxiety Disorder",
+      "dsm5_code": "F40.10",
+      "category": "Anxiety Disorders",
+      "core_symptoms": [
+        "ترس شدید از قضاوت یا تحقیر در موقعیت‌های اجتماعی",
+        "اجتناب از سخنرانی یا تعامل با غریبه‌ها",
+        "سرخ شدن صورت، تعریق یا لرزش صدا در جمع",
+        "نگرانی پیشاپیش قبل از رویدادهای اجتماعی"
+      ],
+      "duration_criteria": "حداقل 6 ماه مداوم",
+      "severity_indicators": [
+        "انزوای اجتماعی و تحصیلی/شغلی",
+        "ترک محیط کار یا دانشگاه"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال شخصیت دوری‌گزین",
+        "اختلال مصرف الکل"
+      ],
+      "differential_exclusions": [
+        "اختلال شخصیت دوری‌گزین",
+        "آگورافوبیا",
+        "اضطراب امتحان خفیف"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "اضطراب اجتماعی",
+        "فوبیای اجتماعی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_008",
+      "canonical_name": "فوبیای خاص",
+      "english_name": "Specific Phobia",
+      "dsm5_code": "F40.2",
+      "category": "Anxiety Disorders",
+      "core_symptoms": [
+        "ترس شدید و نامتناسب از یک شیء یا موقعیت خاص (ارتفاع، پرواز، خون، حیوانات)",
+        "پاسخ اضطرابی فوری هنگام مواجهه",
+        "اجتناب فعال از محرک ترس‌آور"
+      ],
+      "duration_criteria": "حداقل 6 ماه مداوم",
+      "severity_indicators": [
+        "محدودیت جدی در سفر یا خدمات درمانی"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب فراگیر",
+        "اختلال پانیک"
+      ],
+      "differential_exclusions": [
+        "آگورافوبیا",
+        "اختلال اضطراب اجتماعی",
+        "اختلال استرس پس از سانحه"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "هراس خاص",
+        "ترس مرضی خاص"
+      ]
+    },
+    {
+      "disorder_id": "PSY_009",
+      "canonical_name": "آگورافوبیا",
+      "english_name": "Agoraphobia",
+      "dsm5_code": "F40.00",
+      "category": "Anxiety Disorders",
+      "core_symptoms": [
+        "ترس و اجتناب از مکان‌های شلوغ، فضای باز، وسایل نقلیه عمومی یا صف",
+        "ترس از ناتوانی در فرار یا دریافت کمک هنگام بروز علائم",
+        "نیاز به همراه برای خروج از منزل"
+      ],
+      "duration_criteria": "حداقل 6 ماه در 2 یا چند موقعیت مختلف",
+      "severity_indicators": [
+        "خانه‌نشینی کامل یا شدید"
+      ],
+      "common_comorbidities": [
+        "اختلال پانیک",
+        "اختلال افسردگی اساسی"
+      ],
+      "differential_exclusions": [
+        "اختلال پانیک",
+        "اختلال اضطراب اجتماعی",
+        "فوبیای خاص"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "گذرهراسی",
+        "ترس از مکان‌های شلوغ"
+      ]
+    },
+    {
+      "disorder_id": "PSY_010",
+      "canonical_name": "اختلال وسواس فکری-عملی",
+      "english_name": "Obsessive-Compulsive Disorder (OCD)",
+      "dsm5_code": "F42.2",
+      "category": "Obsessive-Compulsive and Related Disorders",
+      "core_symptoms": [
+        "افکار تکراری، ناخواسته و مزاحم (وسواس فکری)",
+        "اعمال یا مناسک تکراری برای کاهش اضطراب (شستشو، چک کردن، شمردن)",
+        "ترس از آلودگی یا آسیب غیرارادی",
+        "صرف زمان بیش از 1 ساعت در روز"
+      ],
+      "duration_criteria": "معمولا مزمن و صرف بیش از 1 ساعت در روز یا افت واضح عملکرد",
+      "severity_indicators": [
+        "آسیب پوستی ناشی از شستشو",
+        "فلج شدن فعالیت‌های روزمره"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب فراگیر",
+        "اختلال شخصیت وسواسی-جبری"
+      ],
+      "differential_exclusions": [
+        "اختلال اضطراب فراگیر",
+        "اختلال شخصیت وسواسی-جبری",
+        "اسکیزوفرنی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "وسواس فکری عملی",
+        "وسواس",
+        "OCD"
+      ]
+    },
+    {
+      "disorder_id": "PSY_011",
+      "canonical_name": "اختلال استرس پس از سانحه",
+      "english_name": "Post-Traumatic Stress Disorder (PTSD)",
+      "dsm5_code": "F43.10",
+      "category": "Trauma- and Stressor-Related Disorders",
+      "core_symptoms": [
+        "فلش‌بک و خاطرات مزاحم از حادثه آسیب‌زا",
+        "کابوس‌های شبانه مکرر",
+        "اجتناب از یادآورهای تروما",
+        "گوش‌به‌زنگی مفرط و از جا پریدن",
+        "بی‌حسی هیجانی یا خلق منفی",
+        "سابقه مواجهه با حادثه تهدیدکننده"
+      ],
+      "duration_criteria": "بیش از 1 ماه پس از حادثه تروماتیک",
+      "severity_indicators": [
+        "افکار خودکشی",
+        "سوءمصرف مواد برای خوابیدن",
+        "افت شدید روابط و شغل"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال بی‌خوابی",
+        "اختلال مصرف الکل",
+        "اختلال پانیک"
+      ],
+      "differential_exclusions": [
+        "اختلال استرس حاد",
+        "اختلال انطباقی",
+        "اختلال افسردگی اساسی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "PTSD",
+        "استرس پس از سانحه",
+        "اختلال پس از تروما"
+      ]
+    },
+    {
+      "disorder_id": "PSY_012",
+      "canonical_name": "اختلال استرس حاد",
+      "english_name": "Acute Stress Disorder",
+      "dsm5_code": "F43.0",
+      "category": "Trauma- and Stressor-Related Disorders",
+      "core_symptoms": [
+        "واکنش شدید پس از حادثه تروماتیک اخیر",
+        "خاطرات مزاحم و کابوس",
+        "علائم گسستگی (احساس مسخ واقعیت یا بی‌حسی)",
+        "اجتناب از یادآورها",
+        "بی‌خوابی و برانگیختگی بالا"
+      ],
+      "duration_criteria": "بین 3 روز تا حداکثر 1 ماه پس از تروما",
+      "severity_indicators": [
+        "احتمال تبدیل به PTSD در صورت عدم مداخله زودهنگام"
+      ],
+      "common_comorbidities": [
+        "اختلال بی‌خوابی"
+      ],
+      "differential_exclusions": [
+        "اختلال استرس پس از سانحه",
+        "اختلال انطباقی",
+        "استرس موقعیتی طبیعی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "استرس حاد پس از حادثه"
+      ]
+    },
+    {
+      "disorder_id": "PSY_013",
+      "canonical_name": "اختلال انطباقی",
+      "english_name": "Adjustment Disorder",
+      "dsm5_code": "F43.2",
+      "category": "Trauma- and Stressor-Related Disorders",
+      "core_symptoms": [
+        "پریشانی عاطفی پس از یک رویداد استرس‌زای مشخص (طلاق، اخراج، مهاجرت)",
+        "خلق غمگین یا اضطراب نامتناسب",
+        "افت عملکرد تحصیلی یا شغلی",
+        "شروع علائم طی 3 ماه از استرسور"
+      ],
+      "duration_criteria": "شروع طی 3 ماه از استرسور و پایان حداکثر 6 ماه پس از رفع آن",
+      "severity_indicators": [
+        "احساس ناتوانی در کنار آمدن با تغییر زندگی"
+      ],
+      "common_comorbidities": [
+        "اختلال بی‌خوابی"
+      ],
+      "differential_exclusions": [
+        "اختلال افسردگی اساسی",
+        "سوگ طبیعی",
+        "استرس موقعیتی طبیعی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "اختلال سازگاری",
+        "اختلال انطباق"
+      ]
+    },
+    {
+      "disorder_id": "PSY_014",
+      "canonical_name": "اختلال کمبود توجه-بیش‌فعالی",
+      "english_name": "Attention-Deficit/Hyperactivity Disorder (ADHD)",
+      "dsm5_code": "F90",
+      "category": "Neurodevelopmental Disorders",
+      "core_symptoms": [
+        "کاستی توجه و حواس‌پرتی مداوم",
+        "فراموشی و گم کردن وسایل",
+        "دشواری در شروع و اتمام کارها",
+        "بیش‌فعالی یا بی‌قراری درونی",
+        "تکانشگری و پریدن وسط حرف دیگران",
+        "سابقه از دوران کودکی"
+      ],
+      "duration_criteria": "حداقل 6 ماه مداوم با شروع علائم قبل از 12 سالگی در 2 محیط مختلف",
+      "severity_indicators": [
+        "مشکلات جدی تحصیلی، شغلی یا تصادفات مکرر"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب فراگیر",
+        "اختلال افسردگی اساسی",
+        "اختلال طیف اوتیسم",
+        "اختلال مصرف مواد"
+      ],
+      "differential_exclusions": [
+        "اختلال اضطراب فراگیر",
+        "اختلال دوقطبی نوع 2",
+        "اختلال بی‌خوابی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "ADHD",
+        "بیش فعالی",
+        "کمبود توجه و بیش فعالی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_015",
+      "canonical_name": "اختلال طیف اوتیسم",
+      "english_name": "Autism Spectrum Disorder (ASD)",
+      "dsm5_code": "F84.0",
+      "category": "Neurodevelopmental Disorders",
+      "core_symptoms": [
+        "نقص مداوم در ارتباط و تعامل اجتماعی متقابل",
+        "دشواری در درک نشانه‌های غیرکلامی و تماس چشمی",
+        "الگوهای رفتاری، علایق یا فعالیت‌های تکراری و محدود",
+        "حساسیت غیرعادی به نور، صدا یا لمس",
+        "ناراحتی شدید از تغییر روتین"
+      ],
+      "duration_criteria": "آغاز در اوایل دوره رشد (کودکی)",
+      "severity_indicators": [
+        "نیاز به سطوح مختلف حمایت در زندگی روزمره"
+      ],
+      "common_comorbidities": [
+        "اختلال کمبود توجه-بیش‌فعالی",
+        "اختلال اضطراب اجتماعی",
+        "اختلال وسواس فکری-عملی"
+      ],
+      "differential_exclusions": [
+        "اختلال اضطراب اجتماعی",
+        "اختلال شخصیت دوری‌گزین",
+        "اختلال کمبود توجه-بیش‌فعالی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "اوتیسم",
+        "طیف اوتیسم",
+        "ASD"
+      ]
+    },
+    {
+      "disorder_id": "PSY_016",
+      "canonical_name": "اسکیزوفرنی",
+      "english_name": "Schizophrenia",
+      "dsm5_code": "F20.9",
+      "category": "Schizophrenia Spectrum and Other Psychotic Disorders",
+      "core_symptoms": [
+        "توهمات شنیداری یا دیداری",
+        "هذیان‌های گزند، کنترل یا بی‌اساس",
+        "گفتار آشفته و نامرتبط",
+        "رفتار به شدت آشفته یا کاتاتونیک",
+        "علائم منفی (بی‌انگیزگی، کندی هیجانی، انزوای اجتماعی)"
+      ],
+      "duration_criteria": "حداقل 6 ماه اختلال مستمر (با حداقل 1 ماه علائم فعال)",
+      "severity_indicators": [
+        "افت شدید مراقبت از خود",
+        "خطر آسیب ناخواسته",
+        "نیاز به درمان تخصصی"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال مصرف مواد",
+        "اختلال بی‌خوابی"
+      ],
+      "differential_exclusions": [
+        "اختلال اسکیزوافکتیو",
+        "اختلال دوقطبی نوع 1",
+        "روان‌پریشی ناشی از مواد"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "روان‌گسیختگی",
+        "اسکیزوفرنیا"
+      ]
+    },
+    {
+      "disorder_id": "PSY_017",
+      "canonical_name": "اختلال اسکیزوافکتیو",
+      "english_name": "Schizoaffective Disorder",
+      "dsm5_code": "F25",
+      "category": "Schizophrenia Spectrum and Other Psychotic Disorders",
+      "core_symptoms": [
+        "ترکیب علائم روان‌پریشی (توهم/هذیان) با دوره خلقی اساسی (افسردگی یا شیدایی)",
+        "تداوم توهم یا هذیان حتی بدون علائم خلقی برای حداقل 2 هفته"
+      ],
+      "duration_criteria": "حداقل 2 هفته هذیان/توهم بدون دوره خلقی همزمان، همراه با حضور پررنگ دوره‌های خلقی",
+      "severity_indicators": [
+        "افت شدید عملکرد شغلی و اجتماعی",
+        "خطر خودکشی"
+      ],
+      "common_comorbidities": [
+        "اختلال مصرف مواد",
+        "اختلال اضطراب فراگیر"
+      ],
+      "differential_exclusions": [
+        "اسکیزوفرنی",
+        "اختلال دوقطبی نوع 1",
+        "اختلال افسردگی اساسی"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "اسکیزوافکتیو"
+      ]
+    },
+    {
+      "disorder_id": "PSY_018",
+      "canonical_name": "بی‌اشتهایی عصبی",
+      "english_name": "Anorexia Nervosa",
+      "dsm5_code": "F50.0",
+      "category": "Feeding and Eating Disorders",
+      "core_symptoms": [
+        "محدودیت شدید دریافت غذا و وزن بسیار پایین",
+        "ترس شدید از افزایش وزن",
+        "تصویر بدنی تحریف‌شده (احساس چاقی رغم لاغری شدید)",
+        "انکار خطر وزن پایین"
+      ],
+      "duration_criteria": "الگوی پایدار کاهش وزن یا عدم وزن‌گیری",
+      "severity_indicators": [
+        "عوارض پزشکی جدی (آریتمی، قطع قاعدگی، ضعف شدید)",
+        "خطر مرگ‌ومیر بالا"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال وسواس فکری-عملی",
+        "اختلال اضطراب فراگیر"
+      ],
+      "differential_exclusions": [
+        "پرخوری عصبی",
+        "اختلال افسردگی اساسی",
+        "بیماری‌های گوارشی/غدد"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "آنورکسیا",
+        "بی اشتهایی عصبی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_019",
+      "canonical_name": "پرخوری عصبی (بولیمیا)",
+      "english_name": "Bulimia Nervosa",
+      "dsm5_code": "F50.2",
+      "category": "Feeding and Eating Disorders",
+      "core_symptoms": [
+        "دوره‌های مکرر پرخوری همراه با احساس از دست دادن کنترل",
+        "رفتارهای جبرانی نامناسب (استفراغ عمدی، ملین، ورزش افراطی یا روزه‌داری)",
+        "ارزیابی افراطی ارزش خود بر اساس وزن و شکل بدن"
+      ],
+      "duration_criteria": "حداقل هفته‌ای 1 بار به مدت 3 ماه",
+      "severity_indicators": [
+        "اختلال الکترولیتی ناشی از استفراغ",
+        "آسیب دندان و مری"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب اجتماعی",
+        "اختلال شخصیت مرزی"
+      ],
+      "differential_exclusions": [
+        "اختلال پرخوری",
+        "بی‌اشتهایی عصبی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "بولیمیا",
+        "بولیمیا نروزا"
+      ]
+    },
+    {
+      "disorder_id": "PSY_020",
+      "canonical_name": "اختلال پرخوری",
+      "english_name": "Binge-Eating Disorder",
+      "dsm5_code": "F50.81",
+      "category": "Feeding and Eating Disorders",
+      "core_symptoms": [
+        "دوره‌های مکرر خوردن حجم زیاد غذا با احساس از دست دادن کنترل",
+        "غذا خوردن سریع، تا حد ناراحتی یا در تنهایی",
+        "احساس شرم، گناه یا انزجار شدید پس از پرخوری",
+        "بدون رفتار جبرانی منظم مثل استفراغ"
+      ],
+      "duration_criteria": "حداقل هفته‌ای 1 بار به مدت 3 ماه",
+      "severity_indicators": [
+        "افزایش وزن و عوارض متابولیک",
+        "پریشانی روانشناختی شدید"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب فراگیر"
+      ],
+      "differential_exclusions": [
+        "پرخوری عصبی (بولیمیا)"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "پرخوری بدون پاکسازی",
+        "بنج ایتینگ"
+      ]
+    },
+    {
+      "disorder_id": "PSY_021",
+      "canonical_name": "اختلال بی‌خوابی",
+      "english_name": "Insomnia Disorder",
+      "dsm5_code": "G47.00",
+      "category": "Sleep-Wake Disorders",
+      "core_symptoms": [
+        "دشواری در شروع خواب",
+        "بیدار شدن‌های مکرر شبانه",
+        "بیداری زودهنگام صبح و ناتوانی در بازگشت به خواب",
+        "خستگی روزانه، کاهش تمرکز و تحریک‌پذیری رغم فرصت کافی برای خواب"
+      ],
+      "duration_criteria": "حداقل 3 شب در هفته به مدت 3 ماه (مزمن)",
+      "severity_indicators": [
+        "افت شدید عملکرد شغلی و خطر تصادفات"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب فراگیر",
+        "اختلال استرس پس از سانحه"
+      ],
+      "differential_exclusions": [
+        "آپنه خواب",
+        "سندرم پای بی‌قرار",
+        "استرس موقعیتی طبیعی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "بی‌خوابی مزمن",
+        "اختلال خواب"
+      ]
+    },
+    {
+      "disorder_id": "PSY_022",
+      "canonical_name": "اختلال علائم جسمی",
+      "english_name": "Somatic Symptom Disorder",
+      "dsm5_code": "F45.1",
+      "category": "Somatic Symptom and Related Disorders",
+      "core_symptoms": [
+        "یک یا چند علامت جسمی آزاردهنده (درد، خستگی، مشکلات گوارشی)",
+        "افکار، احساسات و رفتارهای افراطی درباره شدت علائم جسمی",
+        "مراجعه مکرر به پزشکان مختلف و بررسی دائمی بدن"
+      ],
+      "duration_criteria": "تداوم علائم و نگرانی معمولا بیش از 6 ماه",
+      "severity_indicators": [
+        "وابستگی شدید به خدمات پزشکی",
+        "اختلال عملکرد روزانه"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب فراگیر"
+      ],
+      "differential_exclusions": [
+        "اختلال اضطراب بیماری",
+        "اختلال پانیک",
+        "بیماری‌های جسمی تشخیص‌داده‌نشده"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "سوماتیزیشن",
+        "اختلال جسمانی‌سازی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_023",
+      "canonical_name": "اختلال اضطراب بیماری",
+      "english_name": "Illness Anxiety Disorder",
+      "dsm5_code": "F45.21",
+      "category": "Somatic Symptom and Related Disorders",
+      "core_symptoms": [
+        "مشغله ذهنی شدید با ابتلا به یک بیماری جدی (با حداقل یا بدون علائم جسمی)",
+        "جستجوی مکرر علائم در اینترنت و چک کردن مداوم بدن",
+        "اطمینان‌جویی مکرر یا اجتناب از پزشک به دلیل ترس از تشخیص"
+      ],
+      "duration_criteria": "حداقل 6 ماه مداوم",
+      "severity_indicators": [
+        "اضطراب فلج‌کننده با وجود نرمال بودن آزمایش‌ها"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب فراگیر",
+        "اختلال وسواس فکری-عملی"
+      ],
+      "differential_exclusions": [
+        "اختلال علائم جسمی",
+        "اختلال اضطراب فراگیر",
+        "اختلال پانیک"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "خودبیمارانگاری",
+        "هیپوکندریا"
+      ]
+    },
+    {
+      "disorder_id": "PSY_024",
+      "canonical_name": "اختلال شخصیت مرزی",
+      "english_name": "Borderline Personality Disorder",
+      "dsm5_code": "F60.3",
+      "category": "Personality Disorders",
+      "core_symptoms": [
+        "ترس شدید از طرد شدن یا رها شدن",
+        "روابط بین‌فردی بی‌ثبات (آرمانی‌سازی تا بی‌ارزش‌سازی)",
+        "بی‌ثباتی هویت و تصویر از خود",
+        "نوسانات خلقی سریع در چند ساعت",
+        "تکانشگری و احساس پوچی مزمن",
+        "سابقه تهدید یا آسیب به خود"
+      ],
+      "duration_criteria": "الگوی فراگیر و پایدار از اواخر نوجوانی یا اوایل بزرگسالی",
+      "severity_indicators": [
+        "خطر بالای آسیب به خود و خودکشی",
+        "بحران‌های مکرر رابطه‌ای"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال استرس پس از سانحه",
+        "پرخوری عصبی (بولیمیا)",
+        "اختلال مصرف مواد"
+      ],
+      "differential_exclusions": [
+        "اختلال دوقطبی نوع 2",
+        "اختلال استرس پس از سانحه",
+        "اختلال افسردگی اساسی"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "BPD",
+        "شخصیت مرزی",
+        "بوردرلاین"
+      ]
+    },
+    {
+      "disorder_id": "PSY_025",
+      "canonical_name": "اختلال شخصیت دوری‌گزین",
+      "english_name": "Avoidant Personality Disorder",
+      "dsm5_code": "F60.6",
+      "category": "Personality Disorders",
+      "core_symptoms": [
+        "بازداری اجتماعی فراگیر",
+        "احساس مزمن بی‌کفایتی",
+        "حساسیت شدید به ارزیابی منفی یا طرد",
+        "اجتناب از شغل یا روابط جدید مگر با اطمینان از پذیرفته شدن"
+      ],
+      "duration_criteria": "الگوی پایدار شخصیت از اوایل بزرگسالی در موقعیت‌های متعدد",
+      "severity_indicators": [
+        "انزوای طولانی‌مدت شغلی و عاطفی"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب اجتماعی",
+        "اختلال افسردگی مداوم (دیستایمیا)"
+      ],
+      "differential_exclusions": [
+        "اختلال اضطراب اجتماعی",
+        "اختلال طیف اوتیسم"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "شخصیت اجتنابی",
+        "دوری‌گزین"
+      ]
+    },
+    {
+      "disorder_id": "PSY_026",
+      "canonical_name": "اختلال شخصیت وسواسی-جبری",
+      "english_name": "Obsessive-Compulsive Personality Disorder (OCPD)",
+      "dsm5_code": "F60.5",
+      "category": "Personality Disorders",
+      "core_symptoms": [
+        "کمال‌گرایی افراطی که مانع اتمام کار می‌شود",
+        "اشتغال بیش‌ازحد به جزئیات، نظم و قوانین",
+        "انعطاف‌ناپذیری اخلاقی و ناتوانی در تفویض اختیار",
+        "کارگرایی افراطی به قیمت حذف تفریح و روابط"
+      ],
+      "duration_criteria": "الگوی فراگیر و پایدار از اوایل بزرگسالی (بدون وسواس‌های فکری ناخواسته)",
+      "severity_indicators": [
+        "تعارض مزمن خانوادگی و شغلی"
+      ],
+      "common_comorbidities": [
+        "اختلال اضطراب فراگیر",
+        "اختلال وسواس فکری-عملی"
+      ],
+      "differential_exclusions": [
+        "اختلال وسواس فکری-عملی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "OCPD",
+        "شخصیت وسواسی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_027",
+      "canonical_name": "اختلال مصرف الکل",
+      "english_name": "Alcohol Use Disorder",
+      "dsm5_code": "F10",
+      "category": "Substance-Related and Addictive Disorders",
+      "core_symptoms": [
+        "ولع شدید برای مصرف الکل",
+        "ناتوانی در کاهش یا قطع مصرف رغم آسیب",
+        "تحمل (نیاز به مقدار بیشتر)",
+        "علائم ترک (لرزش، اضطراب، تعریق)",
+        "اختلال در شغل یا روابط به دلیل مصرف"
+      ],
+      "duration_criteria": "الگوی مشکل‌ساز با حداقل 2 معیار طی 12 ماه گذشته",
+      "severity_indicators": [
+        "لرزش یا تشنج ترک الکل",
+        "عوارض کبدی یا مصرف پرخطر"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال اضطراب اجتماعی",
+        "اختلال استرس پس از سانحه"
+      ],
+      "differential_exclusions": [
+        "اختلال مصرف مواد"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "اعتیاد به الکل",
+        "وابستگی به الکل"
+      ]
+    },
+    {
+      "disorder_id": "PSY_028",
+      "canonical_name": "اختلال مصرف مواد",
+      "english_name": "Substance Use Disorder",
+      "dsm5_code": "F19",
+      "category": "Substance-Related and Addictive Disorders",
+      "core_symptoms": [
+        "مصرف بیشتر یا طولانی‌تر از قصد اولیه",
+        "تلاش‌های ناموفق برای ترک",
+        "ولع شدید و اختصاص زمان زیاد به تهیه/مصرف",
+        "تحمل و علائم ترک جسمی/روانی",
+        "ادامه مصرف رغم پیامدهای اجتماعی و جسمی"
+      ],
+      "duration_criteria": "حداقل 2 معیار طی 12 ماه گذشته",
+      "severity_indicators": [
+        "خطر مسمومیت/اوردوز",
+        "روان‌پریشی ناشی از مواد"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال شخصیت مرزی",
+        "اختلال دوقطبی نوع 1"
+      ],
+      "differential_exclusions": [
+        "اختلال مصرف الکل",
+        "اسکیزوفرنی"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "سوءمصرف مواد",
+        "اعتیاد"
+      ]
+    },
+    {
+      "disorder_id": "PSY_029",
+      "canonical_name": "بحران حاد خودکشی / آسیب به خود",
+      "english_name": "Acute Suicidal / Self-Harm Crisis",
+      "dsm5_code": "R45.851 / T14.91",
+      "category": "Acute Safety Crisis",
+      "core_symptoms": [
+        "افکار فعال یا منفعل مرگ و خودکشی",
+        "احساس ناامیدی مطلق و بن‌بست",
+        "وداع‌گویی یا احساس سربار بودن",
+        "تمایل فوری به آسیب زدن به خود"
+      ],
+      "duration_criteria": "اورژانس روان‌پزشکی فوری (نیاز به ارزیابی و حمایت بی‌درنگ)",
+      "severity_indicators": [
+        "وجود برنامه مشخص یا دسترسی به ابزار",
+        "انزوای کامل",
+        "پریشانی غیرقابل تحمل"
+      ],
+      "common_comorbidities": [
+        "اختلال افسردگی اساسی",
+        "اختلال شخصیت مرزی",
+        "اختلال دوقطبی نوع 1",
+        "اختلال استرس پس از سانحه"
+      ],
+      "differential_exclusions": [
+        "سوگ طبیعی",
+        "استرس موقعیتی طبیعی"
+      ],
+      "is_crisis_risk": true,
+      "is_subclinical": false,
+      "aliases_persian": [
+        "بحران خودکشی",
+        "افکار خودکشی",
+        "خطر آسیب به خود"
+      ]
+    },
+    {
+      "disorder_id": "PSY_030",
+      "canonical_name": "استرس موقعیتی طبیعی",
+      "english_name": "Normal Situational Stress (Non-Clinical)",
+      "dsm5_code": "Z73.3",
+      "category": "Sub-Clinical / Non-Disorder Control",
+      "core_symptoms": [
+        "فشار ذهنی گذرا در پاسخ به ددلاین، کار زیاد یا تنش روزمره",
+        "خستگی موقت",
+        "نگرانی متناسب با شرایط واقعی",
+        "حفظ عملکرد کلی و بهبود با استراحت"
+      ],
+      "duration_criteria": "کوتاه‌مدت و وابسته به عامل استرس‌زا، بدون اختلال عملکرد فراگیر",
+      "severity_indicators": [
+        "عدم وجود افکار خودکشی یا علائم روان‌پریشی"
+      ],
+      "common_comorbidities": [],
+      "differential_exclusions": [
+        "اختلال اضطراب فراگیر",
+        "اختلال انطباقی",
+        "اختلال افسردگی اساسی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": true,
+      "aliases_persian": [
+        "استرس روزمره",
+        "فشار کاری عادی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_031",
+      "canonical_name": "سوگ طبیعی",
+      "english_name": "Uncomplicated Bereavement / Normal Grief",
+      "dsm5_code": "Z63.4",
+      "category": "Sub-Clinical / Non-Disorder Control",
+      "core_symptoms": [
+        "دلتنگی و غم موجی پس از فقدان عزیز",
+        "حفظ عزت‌نفس و توانایی تجربه لحظات آرامش در کنار غم",
+        "بیداری یا کاهش اشتهای موقت مرتبط با یاد متوفی"
+      ],
+      "duration_criteria": "واکنش طبیعی پس از فقدان، بدون بی‌ارزشی فراگیر یا روان‌پریشی",
+      "severity_indicators": [
+        "در صورت وجود افکار خودکشی یا افت شدید عملکرد، افسردگی بررسی شود"
+      ],
+      "common_comorbidities": [],
+      "differential_exclusions": [
+        "اختلال افسردگی اساسی",
+        "اختلال انطباقی"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": true,
+      "aliases_persian": [
+        "سوگواری طبیعی",
+        "عزاداری عادی"
+      ]
+    },
+    {
+      "disorder_id": "PSY_032",
+      "canonical_name": "اضطراب امتحان خفیف",
+      "english_name": "Mild Exam / Performance Anxiety (Non-Clinical)",
+      "dsm5_code": "Z55.9",
+      "category": "Sub-Clinical / Non-Disorder Control",
+      "core_symptoms": [
+        "دلشوره یا تپش قلب خفیف درست قبل از امتحان یا ارائه",
+        "تمرکز خوب در زمان‌های غیرآزمونی",
+        "فروکش سریع علائم پس از اتمام آزمون"
+      ],
+      "duration_criteria": "محدود به زمان امتحان/ارائه، بدون اجتناب فراگیر یا حملات مکرر",
+      "severity_indicators": [
+        "عدم وجود حملات پانیک خارج از موقعیت آزمون"
+      ],
+      "common_comorbidities": [],
+      "differential_exclusions": [
+        "اختلال اضطراب اجتماعی",
+        "اختلال پانیک",
+        "اختلال اضطراب فراگیر"
+      ],
+      "is_crisis_risk": false,
+      "is_subclinical": true,
+      "aliases_persian": [
+        "استرس امتحان",
+        "دلشوره قبل از آزمون"
+      ]
+    }
+  ]
+}

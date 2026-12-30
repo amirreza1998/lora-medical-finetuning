@@ -1,0 +1,73 @@
+{
+  "version": "3.0.0-psychology-dsm5",
+  "kb_disorders": 32,
+  "method3_total": 121,
+  "method3_unique_primary": 32,
+  "method3_missing_primary_categories": [],
+  "method3_primary_counts": {
+    "اختلال شخصیت دوری‌گزین": 4,
+    "اختلال دوقطبی نوع 2": 4,
+    "اسکیزوفرنی": 4,
+    "اختلال اضطراب بیماری": 4,
+    "اختلال بی‌خوابی": 4,
+    "اختلال مصرف الکل": 4,
+    "آگورافوبیا": 4,
+    "اختلال پانیک": 4,
+    "اختلال افسردگی مداوم (دیستایمیا)": 4,
+    "بی‌اشتهایی عصبی": 4,
+    "اختلال طیف اوتیسم": 4,
+    "اختلال مصرف مواد": 4,
+    "اختلال پرخوری": 4,
+    "پرخوری عصبی (بولیمیا)": 4,
+    "اختلال شخصیت وسواسی-جبری": 4,
+    "اختلال اضطراب فراگیر": 4,
+    "اختلال علائم جسمی": 4,
+    "اختلال شخصیت مرزی": 4,
+    "بحران حاد خودکشی / آسیب به خود": 4,
+    "اختلال افسردگی اساسی": 4,
+    "اختلال اسکیزوافکتیو": 4,
+    "اختلال کمبود توجه-بیش‌فعالی": 4,
+    "اختلال استرس پس از سانحه": 4,
+    "اختلال انطباقی": 4,
+    "فوبیای خاص": 4,
+    "استرس موقعیتی طبیعی": 3,
+    "اضطراب امتحان خفیف": 3,
+    "اختلال وسواس فکری-عملی": 3,
+    "سوگ طبیعی": 3,
+    "اختلال دوقطبی نوع 1": 3,
+    "اختلال اضطراب اجتماعی": 3,
+    "اختلال استرس حاد": 3
+  },
+  "method3_risk_distribution": {
+    "low": 94,
+    "moderate": 23,
+    "high_crisis": 4
+  },
+  "method3_subclinical_count": 9,
+  "method3_generator_models": {
+    "qwen/qwen3.8-27b": 27,
+    "openai/gpt-oss-120b": 56,
+    "openai/gpt-oss-20b": 38
+  },
+  "method3_splits": {
+    "train": 85,
+    "val": 18,
+    "test": 18
+  },
+  "method3_leakage_overlap_train_test": 0,
+  "method3_rejected_reasons": {
+    "oov_primary": 3,
+    "oov_diff": 1
+  },
+  "method2_total": 51,
+  "method2_intents": {
+    "coping_and_psychoeducation": 11,
+    "crisis_risk": 14,
+    "duration_or_severity_inquiry": 14,
+    "symptom_screening": 12
+  },
+  "method2_generator_models": {
+    "openai/gpt-oss-20b": 26,
+    "openai/gpt-oss-120b": 25
+  }
+}
