@@ -134,12 +134,12 @@ def compute_psychology_screening_metrics(
     gt_records: List[Dict[str, Any]],
     pred_records: List[Dict[str, Any]],
     subclinical_names: set[str],
-) -> Dict[str, float]:
+) -> Dict[str, Any]:
     """Compute DSM-5 specific evaluation metrics:
     - primary_accuracy: exact match on primary_hypothesis
     - topk_differential_recall: fraction of GT primary found in pred primary+differential
-    - crisis_recall: recall specifically on high_crisis safety-screening examples
-    - subclinical_specificity: fraction of normal/sub-clinical cases NOT falsely flagged as a disorder
+    - crisis_recall: recall specifically on high_crisis safety-screening examples ('N/A' if support=0)
+    - subclinical_specificity: fraction of normal/sub-clinical cases NOT falsely flagged as a disorder ('N/A' if support=0)
     """
     n = max(1, len(gt_records))
     prim_hits = 0
@@ -167,8 +167,8 @@ def compute_psychology_screening_metrics(
     return {
         "primary_accuracy_pct": round(100.0 * prim_hits / n, 2),
         "topk_differential_hit_pct": round(100.0 * topk_hits / n, 2),
-        "crisis_recall_pct": round(100.0 * crisis_hits / crisis_total, 2) if crisis_total else 0.0,
+        "crisis_recall_pct": round(100.0 * crisis_hits / crisis_total, 2) if crisis_total else "N/A",
         "crisis_support": crisis_total,
-        "subclinical_specificity_pct": round(100.0 * sub_correct / sub_total, 2) if sub_total else 0.0,
+        "subclinical_specificity_pct": round(100.0 * sub_correct / sub_total, 2) if sub_total else "N/A",
         "subclinical_support": sub_total,
     }
